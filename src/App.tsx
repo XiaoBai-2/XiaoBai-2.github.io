@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { TurntableProvider } from "@/audio/turntable";
@@ -10,9 +10,13 @@ import MusicPage from "@/pages/MusicPage";
 import GalleryPage from "@/pages/GalleryPage";
 import CategoryReelPage from "@/pages/CategoryReelPage";
 import VideoPage from "@/pages/VideoPage";
-import TvWallPage from "@/pages/TvWallPage";
 import { EASE } from "@/lib/motion";
 import { isCategory } from "@/data/photos";
+
+/* 电视墙把 three.js 整个拖上首屏，初次访问不该付这份钱 */
+const TvWallPage = lazy(() => import("@/pages/TvWallPage"));
+
+const PageFallback = () => <div className="min-h-[100svh] bg-[#0b0507]" />;
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -56,8 +60,9 @@ function AnimatedRoutes() {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.32, ease: EASE }}
       >
-        <Routes location={location}>
-          <Route path="/" element={<HomePage />} />
+        <Suspense fallback={<PageFallback />}>
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
           <Route path="/questions" element={<QuestionsPage />} />
           <Route path="/music" element={<MusicPage />} />
           <Route path="/music/:number" element={<MusicPage />} />
@@ -75,8 +80,9 @@ function AnimatedRoutes() {
           <Route path="/month/:number" element={<MonthPage />} />
           {/* 3D 照片隧道是拾光的另一种走法，从影集页右上角「全部照片 · 光影隧道」进去 */}
           <Route path="/tunnel/1" element={<TunnelPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );
