@@ -116,6 +116,9 @@ npm run photos:sync
 2. Settings → Pages → Source 选 **GitHub Actions**（若首次运行提示，选一次即可）。
 3. 等 Actions 跑完，访问 `https://xiaobai-2.github.io/`。
 
+> GitHub Pages 对深链接（`/month/3` 这类）只能返回 `404.html`，HTTP 状态是 404 但照样渲染页面；这是 Pages 的限制，不影响使用。
+> 另外 Pages 的 CDN 在部分网络下首屏会偏慢（首包要拉 2MB 的 JS 和不足 1MB 的 CSS+字体分片），想更快可以换 Cloudflare Pages / Netlify。
+
 ### 别的静态托管
 
 - Netlify / Cloudflare Pages / Vercel：build command `npm run build`，发布目录 `dist`。
