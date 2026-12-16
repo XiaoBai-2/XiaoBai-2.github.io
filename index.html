@@ -40,6 +40,16 @@
   <body>
     <div id="boot-bg" aria-hidden="true"></div>
     <script>
+      // 非首页的深链接（/questions、/videos…）不该顶着首页的封面等人，
+      // 换回和正文同色的底，避免先看见一张不相关的海报
+      (function () {
+        var path = location.pathname.replace(/\/index\.html$/, "/");
+        if (path === "/") return;
+        var boot = document.getElementById("boot-bg");
+        if (!boot) return;
+        boot.style.backgroundImage = "none";
+        boot.style.backgroundColor = "#0b0507";
+      })();
       // 主样式表是异步取的（见 scripts/postbuild.mjs），等它到位再让 React 挂载
       window.__cssReady = new Promise(function (resolve) {
         var links = [].slice.call(document.querySelectorAll('link[rel="stylesheet"]'));
