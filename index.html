@@ -39,6 +39,21 @@
   </head>
   <body>
     <div id="boot-bg" aria-hidden="true"></div>
+    <script>
+      // 主样式表是异步取的（见 scripts/postbuild.mjs），等它到位再让 React 挂载
+      window.__cssReady = new Promise(function (resolve) {
+        var links = [].slice.call(document.querySelectorAll('link[rel="stylesheet"]'));
+        if (!links.length) return resolve();
+        var pending = links.length;
+        function done() {
+          if (--pending === 0) resolve();
+        }
+        links.forEach(function (link) {
+          link.addEventListener("load", done);
+          link.addEventListener("error", done);
+        });
+      });
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
