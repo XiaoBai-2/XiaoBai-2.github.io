@@ -2,10 +2,9 @@ import ChapterLights from "@/components/ChapterLights";
 import { album } from "@/data/album";
 
 /*
- * 首页：一张京剧幕布一样的暗场封面，标题是页面上的字，不烘焙在图里，
- * 所以换年份只改 album.json 的 meta.year。
+ * 首页：封面就是 hero-bg.webp 本身，标题烘焙在那张图里，桌面不再叠字。
  * 八个入口散在标题四周的暗处：底下横排四个，左右各两个。
- * 桌面把标题压在画面中上部；窄屏加载不了那张大图，改用同样的三行排版。
+ * 这是桌面横屏的固定排版，手机竖屏由 App.tsx 的 LandscapeGate 提示横过来。
  */
 export default function HomePage() {
   const { year, title } = album.meta;
@@ -37,19 +36,6 @@ export default function HomePage() {
         <h1 id="hero-title" className="sr-only">
           {title}：年度原声、年度独白、年度剧照、年度滋味、年度群像、年度放映、年度创作、年度拾光
         </h1>
-
-        {/* 桌面：标题压在幕布中上部，入口在四周暗处，不压字 */}
-        <div className="pointer-events-none absolute inset-x-0 top-[30%] hidden text-center lg:block">
-          <p className="font-flow text-[clamp(1.2rem,2.2vw,1.8rem)] italic tracking-[0.14em] text-cream/60">
-            This is my
-          </p>
-          <p className="mt-1 font-flow text-[clamp(5rem,11.5vw,10.5rem)] italic leading-[0.9] text-cream-bright [text-shadow:0_0_60px_rgba(255,215,170,0.18)]">
-            Memory
-          </p>
-          <p className="mt-2 font-flow text-[clamp(2rem,3.6vw,3.2rem)] italic tracking-[0.06em] text-brass/80">
-            of {year}
-          </p>
-        </div>
 
         <div className="px-6 pt-[15svh] text-center lg:hidden">
           <p className="font-flow text-[clamp(1.05rem,4.2vw,1.35rem)] italic tracking-[0.06em] text-cream/60">

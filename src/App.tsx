@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { TurntableProvider } from "@/audio/turntable";
@@ -17,6 +17,65 @@ import { isCategory } from "@/data/photos";
 const TvWallPage = lazy(() => import("@/pages/TvWallPage"));
 
 const PageFallback = () => <div className="min-h-[100svh] bg-[#0b0507]" />;
+
+/**
+ * 这套画面是按桌面横屏排的，手机上竖着看会把光束和打字机挤没。
+ * 所以竖屏时先盖一层提示，横过来就按桌面版整体缩放。
+ */
+function LandscapeGate() {
+  const [portrait, setPortrait] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    // 页面按 1440 宽排版，手机上浏览器会把整页缩放着看，
+    // 所以「页面被缩放」和「竖着拿」才是这里要判断的信号，不看 pointer。
+    const sync = () => {
+      const scale = window.visualViewport?.scale ?? 1;
+      const vertical = window.innerHeight > window.innerWidth;
+      const smallScreen = scale < 0.9 || window.matchMedia("(pointer: coarse)").matches;
+      setPortrait(vertical && smallScreen);
+      setZoom(scale > 0 && scale < 1 ? scale : 1);
+    };
+    sync();
+    window.visualViewport?.addEventListener("resize", sync);
+    window.addEventListener("resize", sync);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  if (!portrait || dismissed) return null;
+
+  return (
+    <div className="fixed inset-0 z-[999] bg-[#0b0507]">
+      {/*
+        页面被浏览器按 1440 宽整体缩小了，这层提示得反着放大回来，
+        不然在手机上只剩几个像素高的字。
+      */}
+      <div
+        className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-10 text-center"
+        style={{ transform: `scale(${1 / zoom})` }}
+      >
+        <div className="relative h-16 w-28 rounded-lg border border-[#c9a87a]/60">
+          <div className="absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-[#c9a87a]/25" />
+        </div>
+        <p className="font-serif text-2xl tracking-[0.35em] text-[#e8dcc6]">请横屏观看</p>
+        <p className="max-w-xs text-sm leading-7 text-[#8a7a66]">
+          这台年度册是按电脑横屏搭的，竖着拿会少掉大半画面。把手机横过来，或者用电脑打开。
+        </p>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          className="mt-2 border-b border-[#8a7a66]/50 pb-1 text-xs tracking-[0.3em] text-[#8a7a66] transition-colors hover:text-[#e8dcc6]"
+        >
+          还是竖着看
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -93,6 +152,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <TurntableProvider>
         <BrowserRouter>
+          <LandscapeGate />
           <ScrollToTop />
           <AnimatedRoutes />
         </BrowserRouter>

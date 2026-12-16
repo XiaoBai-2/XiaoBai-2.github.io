@@ -21,6 +21,8 @@
 
 技术栈：Vite 8 + React 19 + TypeScript + Tailwind 4 + framer-motion + three.js（电视墙与隧道里的 WebGL）。
 
+版式是**电脑横屏**的固定排版，没有做手机竖屏版：`index.html` 用 `<meta name="viewport" content="width=1440">` 让手机把整页缩放着看，竖着拿时先弹一层「请横屏观看」提示，横过来就是和电脑一样的一屏。
+
 ## 上手
 
 ```bash
