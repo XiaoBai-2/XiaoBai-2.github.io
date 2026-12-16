@@ -21,7 +21,9 @@ export default function HomePage() {
           className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
         />
         <img
-          src="/images/hero-bg.webp"
+          src="/images/hero-bg-1600.webp"
+          srcSet="/images/hero-bg-1200.webp 1200w, /images/hero-bg-1600.webp 1600w"
+          sizes="100vw"
           alt=""
           fetchPriority="high"
           decoding="async"

@@ -3,15 +3,17 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { TurntableProvider } from "@/audio/turntable";
 import HomePage from "@/pages/HomePage";
-import MonthPage from "@/pages/MonthPage";
-import QuestionsPage from "@/pages/QuestionsPage";
-import TunnelPage from "@/pages/TunnelPage";
-import MusicPage from "@/pages/MusicPage";
-import GalleryPage from "@/pages/GalleryPage";
-import CategoryReelPage from "@/pages/CategoryReelPage";
-import VideoPage from "@/pages/VideoPage";
 import { EASE } from "@/lib/motion";
 import { isCategory } from "@/data/photos";
+
+/* 首屏只留首页，其余页面点进去再下 */
+const MonthPage = lazy(() => import("@/pages/MonthPage"));
+const QuestionsPage = lazy(() => import("@/pages/QuestionsPage"));
+const TunnelPage = lazy(() => import("@/pages/TunnelPage"));
+const MusicPage = lazy(() => import("@/pages/MusicPage"));
+const GalleryPage = lazy(() => import("@/pages/GalleryPage"));
+const CategoryReelPage = lazy(() => import("@/pages/CategoryReelPage"));
+const VideoPage = lazy(() => import("@/pages/VideoPage"));
 
 /* 电视墙把 three.js 整个拖上首屏，初次访问不该付这份钱 */
 const TvWallPage = lazy(() => import("@/pages/TvWallPage"));
