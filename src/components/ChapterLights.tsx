@@ -35,12 +35,8 @@ const REST_COLOR = "#d9ad68";
 const LIT_COLOR = "#f7d9a4";
 const LIT_SHADOW =
   "0 0 10px rgba(255, 224, 172, 0.95), 0 0 28px rgba(240, 190, 112, 0.6), 0 2px 18px rgba(0, 0, 0, 0.45)";
-/* 平时不显示，只有光标靠近、或者键盘聚焦时才亮起来。 */
-/**
- * 桌面上入口平时半隐：公开给别人看时，第一次来的人至少能看见八个词在哪，
- * 鼠标靠近再全亮。原来的个人站是 0（完全隐形靠摸），模板里调到 0.26。
- */
-const REST_OPACITY = 0.26;
+/* 平时完全隐形，只有光标靠近、或者键盘聚焦时才亮起来。 */
+const REST_OPACITY = 0;
 const TOUCH_OPACITY = 0.72;
 
 export default function ChapterLights() {
