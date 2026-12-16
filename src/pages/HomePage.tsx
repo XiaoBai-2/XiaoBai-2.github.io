@@ -1,5 +1,6 @@
 import ChapterLights from "@/components/ChapterLights";
 import { album } from "@/data/album";
+import { useState } from "react";
 
 /*
  * 首页：封面就是 hero-bg.webp 本身，标题烘焙在那张图里，桌面不再叠字。
@@ -8,18 +9,27 @@ import { album } from "@/data/album";
  */
 export default function HomePage() {
   const { year, title } = album.meta;
+  const [homeLoaded, setHomeLoaded] = useState(false);
 
   return (
     <main className="relative min-h-[100svh] overflow-hidden bg-[#120609] text-cream">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] hidden lg:block"
-        style={{
-          backgroundImage: "url('/images/hero-bg.webp')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 45%",
-        }}
-      >
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] hidden lg:block">
+        {/* 1KB 的缩略图先顶上，把整幅构图先铺出来，再等 190KB 的原图压上去 */}
+        <img
+          src="/images/hero-bg-tiny.webp"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
+        />
+        <img
+          src="/images/hero-bg.webp"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setHomeLoaded(true)}
+          className={`absolute inset-0 h-full w-full object-cover object-[center_45%] transition-opacity duration-700 ${
+            homeLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_50%_42%,rgba(8,2,4,0)_34%,rgba(8,2,4,0.28)_72%,rgba(8,2,4,0.82)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#080203]/95 via-[#080203]/55 to-transparent" />
         <div className="tex-noise absolute inset-0" />

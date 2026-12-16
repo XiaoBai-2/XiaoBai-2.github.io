@@ -148,6 +148,18 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  // index.html 里那层 1KB 缩略图只在挂载前顶着，挂载完淡出摘掉
+  useEffect(() => {
+    const boot = document.getElementById("boot-bg");
+    if (!boot) return;
+    const timer = window.setTimeout(() => {
+      boot.style.transition = "opacity 400ms ease-out";
+      boot.style.opacity = "0";
+      window.setTimeout(() => boot.remove(), 450);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <TurntableProvider>
