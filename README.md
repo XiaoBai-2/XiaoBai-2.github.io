@@ -19,7 +19,7 @@
 | `/videos` | 年度放映 | 老剧场，十二段短片逐段放映 |
 | `/tv` | 年度创作 | CRT 电视墙，每台电视一帧年度画面 |
 
-技术栈：Vite 8 + React 19 + TypeScript + Tailwind 4 + framer-motion + three.js（电视墙与隧道里的 WebGL）。
+技术栈：Vite 8 + React 19 + TypeScript + Tailwind 4 + framer-motion + three.js（电视墙用 WebGL）。
 
 版式是**电脑横屏**的固定排版，没有做手机竖屏版：`index.html` 用 `<meta name="viewport" content="width=1440">` 让手机把整页缩放着看，竖着拿时先弹一层「请横屏观看」提示，横过来就是和电脑一样的一屏。
 
@@ -30,6 +30,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # tsc + vite build + 生成 dist/404.html
 npm run preview    # 本地预览构建产物
+npm run photos     # 手机同 Wi-Fi 上传照片，地址见终端输出
 ```
 
 需要 Node 20+。照片同步（缩略图、视频封面）会调用 `ffmpeg`，没有装也能构建，只是缩略图退回原图。
@@ -87,6 +88,18 @@ npm run photos:sync
 它会由 `album.json` 生成 `src/data/photos.json`，顺手压缩 520px 的 WebP 缩略图到 `public/photos/thumbs/`，再从 `public/videos/NN.mp4` 抽 12 张视频封面。删掉的照片会从影集里移除，旧缩略图也会被清掉。
 
 > 只认 jpg / png / webp。文件名随意，`src` 写对就行。示例里那 29 张是 AI 生成的占位图，可以整批删掉换成自己的。
+
+#### 手机上直接传
+
+不用先把手机里的照片倒到电脑。在项目目录里跑：
+
+```bash
+npm run photos
+```
+
+手机和电脑连同一个 Wi-Fi，用手机浏览器打开终端里打印的 `http://192.168.x.x:5180`。上传页把照片按人、景、吃的、合照、作品五个抽屉排开，选一个类，整批勾选，一次传完。传完一秒左右，服务自动同步清单和缩略图，照片写进 `public/photos/`。电脑上开 `http://localhost:5180/organize` 能改说明、日期和删图，同一个服务的底部入口也能传视频。
+
+> 这个服务只给同一个 Wi-Fi 下的设备用，别把端口映射到公网。传完要上线，再 `npm run build` 并推送一次。
 
 ### 4. 音乐
 
